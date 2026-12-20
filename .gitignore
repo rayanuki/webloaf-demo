@@ -18,9 +18,9 @@ coverage
 .env
 
 # sh files
-spp_prod_sync.sh
-spp_stg_sync.sh
-spp_sync.sh
+prod_sync.sh
+stg_sync.sh
+sync.sh
 
 # php config
 /**/*/config.php
