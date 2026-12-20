@@ -52,7 +52,7 @@ export default function LogPanel({ log, clear, open, setOpen }) {
                 {e.payload !== undefined && (
                   <details className="mt-0.5 text-xs text-[#9d8e6e]">
                     <summary className="cursor-pointer">Technical data</summary>
-                    <pre className="mt-1 max-h-36 overflow-auto whitespace-pre-wrap break-words">{e.message} {JSON.stringify(e.payload, null, 1)}</pre>
+                    <pre className="mt-1 max-h-36 overflow-auto whitespace-pre-wrap wrap-break-word">{e.message} {JSON.stringify(e.payload, null, 1)}</pre>
                   </details>
                 )}
               </li>

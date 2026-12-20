@@ -138,16 +138,16 @@ public/
   icons/              feature icons
   download/           sample file for the download demo
 src/
-  App.jsx             page content and feature sections
+  App.jsx             page layout, header and menu
   bridge.js           sending messages, result codes, log labels
   useWebloaf.js       handshake, replies, activity log
   mock.js             demo mode simulator
   style.css           theme colors and safe-area utilities
+  sections/           one file per feature section, plus ContactUs.jsx
   components/
     MobileNav.jsx     top bar, bottom navigation, "More" sheet
     LogPanel.jsx      activity log
     Select.jsx        dropdown
-    ContactUs.jsx     contact and support links
     SimOverlay.jsx    demo mode pop-ups
     SafeAreaReadout.jsx
     ui.jsx            sections, buttons, form fields
@@ -155,8 +155,8 @@ src/
 
 ## Adding a feature
 
-1. Add a `<Section>` in `src/App.jsx` and send its message with `post(message, params)`.
-2. Add it to the `NAV` list in the same file, with an icon in `public/icons/`.
+1. Add a file in `src/sections/` with a `<Section>` that sends its message with `post(message, params)`, and render it in `src/App.jsx`.
+2. Add it to the `NAV` list in `src/App.jsx`, with an icon in `public/icons/`.
 3. Add a readable name to `LABELS` in `src/bridge.js`, plus any new result codes to `FRIENDLY`.
 4. Add a simulated reply in `src/mock.js`.
 
