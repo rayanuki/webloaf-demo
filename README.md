@@ -1,4 +1,8 @@
-# Webloaf Demo
+<p align="center">
+  <img src="public/logo.png" alt="Webloaf logo: a slice of bread with a code symbol" width="200">
+</p>
+
+<h1 align="center">Webloaf Demo</h1>
 
 A one-page website that shows what a web page can do when it runs inside the Webloaf app: fingerprint login, app reviews, file downloads, sharing, pop-up messages, notifications and more. It also works as a reference for adding those features to your own site.
 
