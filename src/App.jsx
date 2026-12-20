@@ -5,6 +5,7 @@ import { simulatePush, simulateAppState } from './mock.js'
 import { Section, Tech, Names, Outcome, Field, Snippet, Form, Grid, Row, Input, Btn, H4, Hint, Box, Pre, Table } from './components/ui.jsx'
 import SimOverlay from './components/SimOverlay.jsx'
 import Select from './components/Select.jsx'
+import ContactUs from './components/ContactUs.jsx'
 import LogPanel from './components/LogPanel.jsx'
 import MobileNav from './components/MobileNav.jsx'
 import SafeAreaReadout from './components/SafeAreaReadout.jsx'
@@ -34,7 +35,7 @@ export default function App() {
 
   // Screen rotation can only be controlled by the app, so it is hidden in a browser.
   const nav = useMemo(() => NAV.filter(([id]) => w.native || id !== 'orientation'), [w.native])
-  const navIds = useMemo(() => nav.map(([id]) => id), [nav])
+  const navIds = useMemo(() => [...nav.map(([id]) => id), 'contact'], [nav])
 
   const server = location.hostname // saved logins belong to this website
   const [user, setUser] = useState('demo_user')
@@ -348,6 +349,9 @@ export default function App() {
             Version on this site: <b>{remote ? `${remote.version} (build ${remote.build})` : '—'}</b>
           </Outcome>
         </Section>
+
+        {/* The bridge check covers an app that injects window.mobileApp after the page starts. */}
+        <ContactUs native={w.native || (w.bridge && !window.mobileApp?.__mock)} post={post} />
 
         <footer className="py-10 text-center text-sm text-mut">
           <img src="logo.png" alt="" aria-hidden className="mx-auto mb-1 h-10 w-auto mix-blend-multiply opacity-80" />

@@ -61,6 +61,7 @@ export const LABELS = {
   unlockOrientation: 'Unlock the screen rotation',
   download: 'Download a file',
   share: 'Open the share menu',
+  openWindow: 'Open a link in a new window',
   toast: 'Show a small pop-up message',
   pushLocalNotification: 'Send a notification to the phone',
   pushNotification: 'Notification activity',

@@ -80,6 +80,7 @@ Send `onPageLoaded` once, after the page has fully loaded. The app answers with 
 | Notification | `pushLocalNotification` | `title`, `body` | none |
 | Lock rotation | `setOrientation` | `orientation` (`portrait`, `landscape`) | none |
 | Unlock rotation | `unlockOrientation` | none | none |
+| Contact links | `openWindow` | `id`, `url` | none |
 
 The app can also send these at any time:
 
@@ -146,6 +147,7 @@ src/
     MobileNav.jsx     top bar, bottom navigation, "More" sheet
     LogPanel.jsx      activity log
     Select.jsx        dropdown
+    ContactUs.jsx     contact and support links
     SimOverlay.jsx    demo mode pop-ups
     SafeAreaReadout.jsx
     ui.jsx            sections, buttons, form fields

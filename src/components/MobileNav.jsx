@@ -53,7 +53,7 @@ export default function MobileNav({ items, ids, activityCount, activityOpen, onA
     return () => clearTimeout(t)
   }, [current])
   const go = (id) => { setHighlighted(id); setMore(false) }
-  const title = items.find(([id]) => id === current)?.[2] || 'Webloaf demo'
+  const title = items.find(([id]) => id === current)?.[2] || (current === 'contact' ? 'Contact us' : 'Webloaf demo')
 
   useEffect(() => {
     if (!more) return
