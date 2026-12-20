@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FFF7E3;
+  --color-ink: #2b2418;
+  --color-mut: #7a6d57;
+  --color-line: #eadfc6;
+  --color-brand: #d9822b;
+  --color-brand-dark: #b8651a;
+  --color-ok: #2f7d4f;
+  --color-bad: #b3372c;
+  --color-warn: #a8741a;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 4rem; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-cream text-ink antialiased; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  /* Small screens have a fixed top bar (see MobileNav). */
+  @media (width < 64rem) {
+    html { scroll-padding-top: calc(var(--sa-t) + 3.75rem); }
+    /* Keep the tab bar from riding on top of the on-screen keyboard. */
+    body:has(:is(input:not([type="checkbox"]), textarea):focus) [data-tabbar] { display: none; }
+  }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+}
+
+/* ---------- Safe areas (iOS notch / home bar, Android edge-to-edge) ----------
+   iOS WebView and modern Android WebView expose env(safe-area-inset-*).
+   Capacitor's edge-to-edge support on Android instead injects the
+   --safe-area-inset-* CSS variables. We read both and keep the larger one. */
+:root {
+  --sa-t: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+  --sa-r: max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px));
+  --sa-b: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+  --sa-l: max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
+}
+
+/* Plain inset:  pt-safe, pb-safe, pl-safe, pr-safe, px-safe, py-safe, top-safe, bottom-safe, left-safe, right-safe */
+@utility pt-safe { padding-top: var(--sa-t); }
+@utility pr-safe { padding-right: var(--sa-r); }
+@utility pb-safe { padding-bottom: var(--sa-b); }
+@utility pl-safe { padding-left: var(--sa-l); }
+@utility px-safe { padding-left: var(--sa-l); padding-right: var(--sa-r); }
+@utility py-safe { padding-top: var(--sa-t); padding-bottom: var(--sa-b); }
+@utility top-safe { top: var(--sa-t); }
+@utility right-safe { right: var(--sa-r); }
+@utility bottom-safe { bottom: var(--sa-b); }
+@utility left-safe { left: var(--sa-l); }
+
+/* Inset + spacing scale:  pt-safe-4 = safe-area + 1rem,  bottom-safe-6, left-safe-3 ... */
+@utility pt-safe-* { padding-top: calc(var(--sa-t) + calc(var(--spacing) * --value(integer))); }
+@utility pr-safe-* { padding-right: calc(var(--sa-r) + calc(var(--spacing) * --value(integer))); }
+@utility pb-safe-* { padding-bottom: calc(var(--sa-b) + calc(var(--spacing) * --value(integer))); }
+@utility pl-safe-* { padding-left: calc(var(--sa-l) + calc(var(--spacing) * --value(integer))); }
+@utility top-safe-* { top: calc(var(--sa-t) + calc(var(--spacing) * --value(integer))); }
+@utility right-safe-* { right: calc(var(--sa-r) + calc(var(--spacing) * --value(integer))); }
+@utility bottom-safe-* { bottom: calc(var(--sa-b) + calc(var(--spacing) * --value(integer))); }
+@utility left-safe-* { left: calc(var(--sa-l) + calc(var(--spacing) * --value(integer))); }
+
+/* Dynamic viewport height that ignores browser chrome */
+@utility h-screen-safe { height: calc(100dvh - var(--sa-t) - var(--sa-b)); }
