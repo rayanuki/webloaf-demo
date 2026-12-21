@@ -7,7 +7,7 @@ const icon = (children) => (
 const LINKS = [
   { name: 'Email', text: 'webloaf.app@gmail.com', url: 'mailto:webloaf.app@gmail.com?subject=webloaf%20enquiry',
     icon: icon(<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 7 9-7" /></>) },
-  { name: 'GitHub', text: 'github.com/rayanuki', url: 'https://github.com/rayanuki/',
+  { name: 'GitHub', text: 'github.com/rayanuki/webloaf-demo', url: 'https://github.com/rayanuki/webloaf-demo',
     icon: icon(<path d="M9 19c-4 1.3-4-2-6-2.5M15 22v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22" />) },
   // Hidden for now. Uncomment to bring it back.
   // { name: 'X (Twitter)', text: '@rayanuki', url: 'https://x.com/rayanuki',
