@@ -8,7 +8,7 @@ export default function NotificationSection({ w }) {
 
   return (
     <Section id="notify" icon="notify" title="Notifications"
-      intro="Send an alert to the phone’s notification area (the list you swipe down from the top). The app can also tell the page when a notification arrives from the server."
+      intro="Send an alert to the phone\'s notification area (the list you swipe down from the top). The app can also tell the page when a notification arrives from the server."
       tech={<>
         <Names items={['pushLocalNotification', 'pushNotification']} />
         <p><code>pushLocalNotification</code> params: <code>title</code>, <code>body</code>. <code>pushNotification</code> events carry <code>data.value</code>: registration · registrationError · pushNotificationReceived · pushNotificationActionPerformed, plus Firebase <code>title</code>, <code>badge</code>, <code>body</code>, <code>subtitle</code>, <code>data</code>.</p>

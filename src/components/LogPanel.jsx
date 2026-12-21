@@ -30,7 +30,7 @@ export default function LogPanel({ log, clear, open, setOpen }) {
       >
         <div className="border-b border-[#4a3f2b] px-4 py-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-bold">📋 What’s happening</h3>
+            <h3 className="text-lg font-bold">📋 What\'s happening</h3>
             <div className="flex gap-2">
               <button className="min-h-9 rounded-lg border border-[#8a7a58] px-3 text-sm" onClick={clear}>Clear</button>
               <button className="min-h-9 rounded-lg bg-brand px-3 text-sm text-white lg:hidden" onClick={() => setOpen(false)}>Close</button>

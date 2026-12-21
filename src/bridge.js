@@ -49,7 +49,7 @@ export const FRIENDLY = {
 
 // Friendly names for every message, used by the activity feed.
 export const LABELS = {
-  onPageLoaded: 'Page said “I’m ready”',
+  onPageLoaded: 'Page said “I\'m ready”',
   appLoaded: 'App said hello and shared device details',
   checkBiometric: 'Check if fingerprint / face login is available',
   runBiometric: 'Log in with fingerprint / face',

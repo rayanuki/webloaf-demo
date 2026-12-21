@@ -111,6 +111,7 @@ The app's own README describes the full protocol, including messages this page d
 - **Saved logins** are stored under the page's domain name, shown read-only as "Website name".
 - **Review requests** are limited by the app: 3 per 365 days on iOS, 1 per 30 days on Android. A successful reply means the app asked; the store decides whether the box appears.
 - **Screen rotation** controls appear only inside the app. The app sends no confirmation.
+- **New versions:** every build writes `version.json` next to `index.html` and stamps the same ID into the page. The page checks that file every minute and whenever you come back to it. If the ID has changed, a floating "New version available. Refresh" button appears. Upload the whole of `dist/` together, and keep `version.json` out of long-term caches. This is separate from `app.json`, which is for app updates.
 - **Small screens** (below 1024px) get a bottom navigation bar, a "More" sheet and a slide-up activity log.
 
 ## Update information
@@ -134,7 +135,7 @@ Set the app's `WEBLOAF_ENV_UPDATE_URL` to its public address. If `build` is high
 ```
 index.html
 public/
-  app.json            update information
+  app.json            update information for the app
   icons/              feature icons
   download/           sample file for the download demo
 src/

@@ -6,7 +6,7 @@ export default function ShareSection({ post }) {
 
   return (
     <Section id="share" icon="share" title="Share with friends"
-      intro="Opens your phone’s normal share menu (WhatsApp, Messages, email…) with a ready-made message."
+      intro="Opens your phone\'s normal share menu (WhatsApp, Messages, email…) with a ready-made message."
       tech={<><Names items={['share']} /><p>Params: <code>title</code>, <code>text</code>, <code>url</code>.</p></>}>
       <Form>
         <Field label="Title"><Input value={sh.title} onChange={(e) => setSh({ ...sh, title: e.target.value })} /></Field>

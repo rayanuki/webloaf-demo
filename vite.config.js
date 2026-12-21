@@ -11,11 +11,21 @@ const randomString = (length = 12) => {
     }
     return result
   },
-  randomName = randomString(12)
+  randomName = randomString(12),
+  // Identifies this build. The page compares it with version.json on the server to spot a newer deploy.
+  buildId = Date.now().toString(36) + randomString(4)
+
+const versionFile = () => ({
+  name: 'version-file',
+  generateBundle() {
+    this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ build: buildId }) })
+  },
+})
   
 export default defineConfig({
   base: './',
-  plugins: [react(), tailwindcss()],
+  define: { __BUILD_ID__: JSON.stringify(buildId) },
+  plugins: [react(), tailwindcss(), versionFile()],
   build: {
     rolldownOptions: {
       output: {

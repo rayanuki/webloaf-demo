@@ -29,7 +29,7 @@ export default function SafeAreaReadout() {
           <div key={k} className="rounded-md border border-line bg-white px-1 py-1.5"><div className="text-mut">{k}</div><b>{val}</b></div>
         ))}
       </div>
-      <p className="mt-1 text-xs text-mut">Read from <code>env(safe-area-inset-*)</code> and the app’s <code>--safe-area-inset-*</code> variables (the larger wins).</p>
+      <p className="mt-1 text-xs text-mut">Read from <code>env(safe-area-inset-*)</code> and the app\'s <code>--safe-area-inset-*</code> variables (the larger wins).</p>
     </div>
   )
 }

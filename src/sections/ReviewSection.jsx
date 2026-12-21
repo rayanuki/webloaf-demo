@@ -6,7 +6,7 @@ export default function ReviewSection({ w }) {
 
   return (
     <Section id="review" icon="review" title="Ask for an app review"
-      intro="Pops up the store’s own “rate this app” box (Google Play or the App Store) without leaving the app."
+      intro="Pops up the store\'s own “rate this app” box (Google Play or the App Store) without leaving the app."
       tech={<>
         <Names items={['requestReview']} />
         <p>Requires a valid Google / Apple account, may not appear if the user already reviewed, and relies on device permissions.</p>

@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react'
 import { useWebloaf } from './useWebloaf.js'
+import { useUpdateCheck } from './useUpdateCheck.js'
 import { Box } from './components/ui.jsx'
 import { Brand } from './components/Brand.jsx'
 import SimOverlay from './components/SimOverlay.jsx'
+import RefreshButton from './components/RefreshButton.jsx'
 import LogPanel from './components/LogPanel.jsx'
 import MobileNav from './components/MobileNav.jsx'
 import DetectSection from './sections/DetectSection.jsx'
@@ -33,6 +35,7 @@ const NAV = [
 export default function App() {
   const w = useWebloaf()
   const { post } = w
+  const outdated = useUpdateCheck()
 
   // Screen rotation can only be controlled by the app, so it is hidden in a browser.
   const nav = useMemo(() => NAV.filter(([id]) => w.native || id !== 'orientation'), [w.native])
@@ -111,6 +114,7 @@ export default function App() {
       <LogPanel log={w.log} clear={w.clearLog} open={logOpen} setOpen={setLogOpen} />
       <MobileNav items={nav} ids={navIds} activityCount={w.log.length} activityOpen={logOpen} onActivity={() => setLogOpen(true)} />
       <SimOverlay />
+      {outdated && <RefreshButton />}
     </div>
   )
 }
