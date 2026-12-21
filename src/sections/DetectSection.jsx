@@ -5,7 +5,7 @@ import { Section, Names, Outcome, Snippet, Pre } from '../components/ui.jsx'
 export default function DetectSection({ w }) {
   return (
     <Section id="detect" icon="detect" title="Does the page know it's inside the app?"
-      intro="When this page is opened inside the Webloaf app, it can tell — and the app says hello back with a few details about the phone."
+      intro="When this page is opened inside the webloaf app, it can tell — and the app says hello back with a few details about the phone."
       tech={<>
         <Names items={['onPageLoaded', 'appLoaded']} />
         <p>The page identifies the container through <code>navigator.userAgent</code> (token from <code>WEBLOAF_ENV_UA</code>{APP_UA ? '' : ', not configured in this build'}) or the injected <code>window.mobileApp</code> object, waits until it is 100% loaded, then sends <code>onPageLoaded</code>. The app answers with <code>appLoaded</code> + device info.</p>

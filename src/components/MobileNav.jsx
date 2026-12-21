@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { brandify } from './Brand.jsx'
 
 // App-style chrome for small screens: a top bar once the page is scrolled,
 // a bottom tab bar, and a "More" sheet listing every feature.
@@ -53,7 +54,7 @@ export default function MobileNav({ items, ids, activityCount, activityOpen, onA
     return () => clearTimeout(t)
   }, [current])
   const go = (id) => { setHighlighted(id); setMore(false) }
-  const title = items.find(([id]) => id === current)?.[2] || (current === 'contact' ? 'Contact us' : 'Webloaf demo')
+  const title = items.find(([id]) => id === current)?.[2] || (current === 'contact' ? 'Contact us' : 'webloaf demo')
 
   useEffect(() => {
     if (!more) return
@@ -86,7 +87,7 @@ export default function MobileNav({ items, ids, activityCount, activityOpen, onA
       >
         <div className="flex h-12 items-center justify-center gap-2 px-4">
           <img src="favicon.png" alt="" width="24" height="24" className="size-6" />
-          <span className="truncate font-bold">{title}</span>
+          <span className="truncate font-heading font-bold">{brandify(title)}</span>
         </div>
       </div>
 

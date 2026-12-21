@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useWebloaf } from './useWebloaf.js'
 import { Box } from './components/ui.jsx'
+import { Brand } from './components/Brand.jsx'
 import SimOverlay from './components/SimOverlay.jsx'
 import LogPanel from './components/LogPanel.jsx'
 import MobileNav from './components/MobileNav.jsx'
@@ -46,24 +47,24 @@ export default function App() {
         <header className="flex flex-col items-center gap-3 pb-2 pt-4 sm:pt-8 text-center sm:flex-row sm:items-center sm:gap-6 sm:text-left">
           {/* multiply blends the logo's white backdrop into the cream page */}
           <div className="h-auto">
-            <img src="logo.png" alt="Webloaf logo: a slice of bread with a code symbol" width="240" height="202"
+            <img src="logo.png" alt="webloaf logo: a slice of bread with a code symbol" width="240" height="202"
             className="h-32 w-auto shrink-0 mix-blend-multiply drop-shadow-sm sm:h-full sm:w-auto" />
           </div>
           <div className="min-w-0">
             <h1 className="flex items-center justify-center gap-2 text-4xl font-extrabold tracking-tight sm:justify-start sm:text-5xl">
-              Webloaf <span className="rounded-full bg-brand px-3 py-0.5 text-sm font-semibold text-white sm:text-base">demo</span>
+              <Brand /> <span className="rounded-full bg-brand px-3 py-0.5 text-sm font-semibold text-white sm:text-base">demo</span>
             </h1>
-            <h2 className="mt-1 text-xl font-semibold text-brand-dark sm:text-2xl">A loaf for your website</h2>
-            <hr className="mx-auto mt-4 h-1 rounded-full border-0 bg-brand sm:mx-0 w-full" />
-            <p className="mt-3 max-w-xl text-lg leading-relaxed text-ink/75">
-              Webloaf turns a website into a phone app. This page shows the <b>extra things a website can do on a phone</b> when it's running inside the app, like fingerprint login, notifications and file downloads.
+            <h2 className="text-xl font-semibold text-brand-dark sm:text-2xl">A loaf for your website</h2>
+            <hr className="mx-auto mt-2 h-1 rounded-full border-0 bg-brand sm:mx-0 w-full" />
+            <p className="mt-2 max-w-xl text-base leading-relaxed text-ink/75">
+              <Brand /> turns a website into a phone app. This page shows the <b>extra things a website can do on a phone</b> when it's running inside the app, like fingerprint login, notifications and file downloads.
             </p>
           </div>
         </header>
 
         <Box tone={w.native ? 'ok' : w.simulate ? 'warn' : 'none'} className="p-5 text-base">
-          {w.native && <>✅ <b>You're using the Webloaf app.</b> Everything below talks to your real phone.</>}
-          {!w.native && w.simulate && <>🧪 <b>You're in a web browser, so a pretend phone is answering.</b> Every button still works — pop-ups and menus are acted out on screen. Open this page inside the Webloaf app to try it for real.</>}
+          {w.native && <>✅ <b>You're using the <Brand /> app.</b> Everything below talks to your real phone.</>}
+          {!w.native && w.simulate && <>🧪 <b>You're in a web browser, so a pretend phone is answering.</b> Every button still works — pop-ups and menus are acted out on screen. Open this page inside the <Brand /> app to try it for real.</>}
           {!w.native && !w.simulate && <>🌐 <b>Demo mode is off.</b> Buttons won't do anything because there's no app to answer. Turn demo mode back on to try them.</>}
           {!w.native && (
             <label className="mt-3 flex min-h-11 items-center gap-3 text-sm">
@@ -101,7 +102,7 @@ export default function App() {
 
         <footer className="py-10 text-center text-sm text-mut">
           <img src="logo.png" alt="" aria-hidden className="mx-auto mb-1 h-10 w-auto mix-blend-multiply opacity-80" />
-          Webloaf demo · <a className="font-semibold text-brand-dark underline" href="#top">Back to the top ↑</a>
+          <Brand /> demo · <a className="font-semibold text-brand-dark underline" href="#top">Back to the top ↑</a>
         </footer>
       </main>
 

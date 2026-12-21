@@ -3,7 +3,7 @@ import Select from '../components/Select.jsx'
 import { OK, bioTone, why } from './result.js'
 import { Section, Names, Outcome, Field, Form, Row, Input, Btn } from '../components/ui.jsx'
 
-const SAMPLE_B64 = btoa('Hello from the Webloaf demo!\nThis file was saved by the native app.\n')
+const SAMPLE_B64 = btoa('Hello from the webloaf demo!\nThis file was saved by the native app.\n')
 
 export default function DownloadSection({ w }) {
   const { post, last } = w

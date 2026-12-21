@@ -4,7 +4,7 @@ import { Section, Names, Outcome, Field, Form, Row, Input, Btn, H4, Box } from '
 
 export default function NotificationSection({ w }) {
   const { post } = w
-  const [nt, setNt] = useState({ title: 'Webloaf', body: 'This notification was sent from the web page' })
+  const [nt, setNt] = useState({ title: 'webloaf', body: 'This notification was sent from the web page' })
 
   return (
     <Section id="notify" icon="notify" title="Notifications"

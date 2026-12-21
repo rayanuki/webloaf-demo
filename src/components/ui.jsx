@@ -1,5 +1,7 @@
 import { useState } from 'react'
 
+import { brandify } from './Brand.jsx'
+
 const cx = (...a) => a.filter(Boolean).join(' ')
 
 export function Section({ id, icon, title, intro, children, tech }) {
@@ -7,8 +9,8 @@ export function Section({ id, icon, title, intro, children, tech }) {
     <section id={id} className="rounded-2xl border border-line/70 bg-white p-4 shadow-sm sm:rounded-3xl sm:p-8">
       <header className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 sm:items-start sm:gap-x-4">
         <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand/15 text-2xl" aria-hidden><img src={`icons/${icon}.svg`} alt="" width="28" height="28" className="size-7" /></span>
-        <h2 className="text-xl font-bold sm:text-2xl">{title}</h2>
-        <p className="col-span-full mt-3 max-w-prose text-base leading-relaxed text-mut sm:col-span-1 sm:col-start-2 sm:row-start-2 sm:mt-2">{intro}</p>
+        <h2 className="text-xl font-bold sm:text-2xl">{brandify(title)}</h2>
+        <p className="col-span-full mt-3 max-w-prose text-base leading-relaxed text-mut sm:col-span-1 sm:col-start-2 sm:row-start-2 sm:mt-2">{brandify(intro)}</p>
         <a href="#top" className="col-start-3 row-start-1 hidden shrink-0 rounded-full px-2 py-1 lg:block text-xs font-semibold text-brand-dark hover:bg-brand/10" aria-label="Back to the menu">↑ Menu</a>
       </header>
       <div className="mt-5 space-y-5 sm:mt-7 sm:space-y-6">{children}</div>

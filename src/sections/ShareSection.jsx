@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Section, Names, Field, Form, Row, Input, Btn } from '../components/ui.jsx'
 
 export default function ShareSection({ post }) {
-  const [sh, setSh] = useState({ title: 'Webloaf Demo', text: 'Check out this demo site', url: location.href.split('#')[0] })
+  const [sh, setSh] = useState({ title: 'webloaf demo', text: 'Check out this demo site', url: location.href.split('#')[0] })
 
   return (
     <Section id="share" icon="share" title="Share with friends"

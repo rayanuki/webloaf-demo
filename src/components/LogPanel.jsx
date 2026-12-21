@@ -1,4 +1,5 @@
 import { LABELS, FRIENDLY } from '../bridge.js'
+import { brandify } from './Brand.jsx'
 
 const who = {
   in: { tag: 'App replied', cls: 'text-[#7fd3a0]' },
@@ -7,7 +8,7 @@ const who = {
 }
 
 function summary(e) {
-  if (e.dir === 'err') return 'This only works inside the Webloaf app (or demo mode).'
+  if (e.dir === 'err') return 'This only works inside the webloaf app (or demo mode).'
   const c = e.payload?.msgCode
   if (e.dir === 'in' && c !== undefined) return FRIENDLY[c] || `Result code ${c}`
   return null
@@ -48,7 +49,7 @@ export default function LogPanel({ log, clear, open, setOpen }) {
                   <time className="ml-auto shrink-0 text-xs text-[#9d8e6e]">{e.t}</time>
                 </div>
                 <div className="font-semibold">{LABELS[e.message] || e.message}</div>
-                {sum && <div className="text-[#cdbf9d]">{sum}</div>}
+                {sum && <div className="text-[#cdbf9d]">{brandify(sum)}</div>}
                 {e.payload !== undefined && (
                   <details className="mt-0.5 text-xs text-[#9d8e6e]">
                     <summary className="cursor-pointer">Technical data</summary>
